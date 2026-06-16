@@ -1,200 +1,35 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vòng Quay Siêu Cú Lừa - Cre by anhdz</title>
+    <!-- Kết nối với file giao diện CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #1f1c2c, #928dab);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    color: #fff;
-    overflow: hidden;
-    padding: 20px;
-}
+    <h1>Vòng Quay May Mắn</h1>
+    
+    <div class="wheel-outer">
+        <div class="center-area">
+            <div class="center-btn" id="spinBtn">QUAY</div>
+            <div class="credit-text">by anhdz</div>
+        </div>
+        <canvas id="wheel" width="500" height="500"></canvas>
+    </div>
 
-h1 {
-    margin-bottom: 20px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    text-shadow: 0 3px 5px rgba(0,0,0,0.3);
-    font-size: 1.8rem;
-    text-align: center;
-}
+    <div class="result" id="resultText">Ấn QUAY để thử vận may!</div>
 
-.wheel-outer {
-    position: relative;
-    width: 100%;
-    max-width: 420px;
-    aspect-ratio: 1 / 1;
-    padding: 10px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.3);
-}
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-box">
+            <h2>NGU!</h2>
+            <p>Làm gì có giải nhất nào dễ ăn thế bạn ơi! 🤫</p>
+            <button class="close-popup-btn" id="closeBtn">Chơi Tiếp (Cay)</button>
+        </div>
+    </div>
 
-canvas {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    display: block;
-    transition: transform 5s cubic-bezier(0.25, 1, 0.5, 1); 
-}
-
-.center-area {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.center-btn {
-    width: 76px;
-    height: 76px;
-    background: linear-gradient(135deg, #ff416c, #ff4b2b);
-    border-radius: 50%;
-    border: 4px solid #fff;
-    color: #fff;
-    font-size: 15px;
-    font-weight: bold;
-    text-transform: uppercase;
-    cursor: pointer;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    user-select: none;
-    transition: 0.2s;
-}
-
-.center-btn:active {
-    transform: scale(0.9);
-}
-
-.center-btn::before {
-    content: '';
-    position: absolute;
-    top: -20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-bottom: 22px solid #ff416c;
-}
-
-.credit-text {
-    font-size: 10px;
-    color: rgba(255, 255, 255, 0.85);
-    background: rgba(0, 0, 0, 0.6);
-    padding: 2px 6px;
-    border-radius: 10px;
-    margin-top: 5px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-    pointer-events: none;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-}
-
-.center-btn.disabled {
-    background: #555;
-    border-color: #888;
-    cursor: not-allowed;
-    pointer-events: none;
-}
-.center-btn.disabled::before {
-    border-bottom-color: #555;
-}
-
-.result {
-    margin-top: 25px;
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #fff;
-    background: rgba(0, 0, 0, 0.4);
-    padding: 8px 20px;
-    border-radius: 20px;
-    min-height: 38px;
-    text-align: center;
-}
-
-.popup-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.85);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    padding: 20px;
-}
-
-.popup-overlay.show {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.popup-box {
-    background: #fff;
-    color: #000;
-    padding: 30px;
-    width: 100%;
-    max-width: 350px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.5);
-    transform: scale(0.7);
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.popup-overlay.show .popup-box {
-    transform: scale(1);
-}
-
-.popup-box h2 {
-    font-size: 70px;
-    color: #ff0000;
-    margin-bottom: 10px;
-    letter-spacing: 2px;
-    animation: shake 0.4s infinite alternate;
-}
-
-.popup-box p {
-    font-size: 16px;
-    margin-bottom: 20px;
-    color: #333;
-    line-height: 1.4;
-}
-
-.close-popup-btn {
-    padding: 10px 30px;
-    font-size: 16px;
-    font-weight: bold;
-    color: #fff;
-    background: #000;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    width: 100%;
-    transition: 0.2s;
-}
-
-@keyframes shake {
-    0% { transform: scale(1) rotate(-3deg); }
-    100% { transform: scale(1.05) rotate(3deg); }
-}
+    <!-- Kết nối với file xử lý JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
